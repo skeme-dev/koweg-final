@@ -52,11 +52,13 @@ $uuid = Get-Setting 'COOLIFY_APP_UUID'
 Write-Section ($(if ($Restart) { 'Neustart ausloesen' } else { 'Deploy ausloesen' }))
 
 if ($Restart) {
-	$res = Invoke-Coolify "/applications/$uuid/restart"
+	# Aktuelle Coolify-Versionen nehmen Aktionen nur noch per POST an,
+	# GET liefert nur "POST required".
+	$res = Invoke-Coolify "/applications/$uuid/restart" -Method POST
 	$deploymentUuid = $res.deployment_uuid
 } else {
 	$forceArg = if ($Force) { 'true' } else { 'false' }
-	$res = Invoke-Coolify "/deploy?uuid=$uuid&force=$forceArg"
+	$res = Invoke-Coolify "/deploy?uuid=$uuid&force=$forceArg" -Method POST
 	$deploymentUuid = @($res.deployments)[0].deployment_uuid
 }
 if (-not $deploymentUuid) { throw "Coolify hat keine deployment_uuid geliefert: $($res | ConvertTo-Json -Compress)" }

@@ -153,9 +153,15 @@ if ($fid) {
 }
 
 # Lockdown: Einreichungen nur noch ueber /api/forms/submit mit Server-Token.
-$fs = Invoke-Http "$DirectusUrl/items/form_submissions" -Method POST -Body '{}'
+# Probe mit einer nicht existierenden Formular-ID: ist der Lockdown offen,
+# scheitert sie an der Relation (400) statt eine leere Einreichung in
+# Produktion anzulegen.
+$probe = '{"form":"00000000-0000-0000-0000-000000000000","values":[]}'
+$fs = Invoke-Http "$DirectusUrl/items/form_submissions" -Method POST -Body $probe
 if ($fs.Status -eq 403) {
 	Write-Ok 'Anonymes Anlegen von form_submissions ist gesperrt (403)'
+} elseif ($fs.Status -in 200, 204) {
+	Write-Fail 'Anonymer POST auf form_submissions wurde ANGENOMMEN - Lockdown fehlt, Testeintrag in Directus loeschen'
 } else {
 	Write-Fail "Anonymer POST auf form_submissions liefert $($fs.Status) statt 403 - Lockdown fehlt"
 }
