@@ -19,14 +19,12 @@ COPY . .
 
 ARG PUBLIC_DIRECTUS_URL
 ARG PUBLIC_SITE_URL
-ARG PUBLIC_DIRECTUS_FORM_TOKEN
 ARG PUBLIC_ENABLE_VISUAL_EDITING=false
 ARG PUBLIC_FALLBACK_IMAGE_ID
 ARG DRAFT_MODE_SECRET
 
 ENV PUBLIC_DIRECTUS_URL=$PUBLIC_DIRECTUS_URL \
     PUBLIC_SITE_URL=$PUBLIC_SITE_URL \
-    PUBLIC_DIRECTUS_FORM_TOKEN=$PUBLIC_DIRECTUS_FORM_TOKEN \
     PUBLIC_ENABLE_VISUAL_EDITING=$PUBLIC_ENABLE_VISUAL_EDITING \
     PUBLIC_FALLBACK_IMAGE_ID=$PUBLIC_FALLBACK_IMAGE_ID \
     DRAFT_MODE_SECRET=$DRAFT_MODE_SECRET
@@ -45,6 +43,11 @@ EXPOSE 3000
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=3000
+
+# Zur Laufzeit erforderlich (kommen aus `$env/dynamic/private`, nicht aus dem
+# Build): beim `docker run` per -e setzen, sonst sind alle Formulare kaputt.
+#   DIRECTUS_FORM_TOKEN  - schreibt Einreichungen nach Directus
+#   FORM_HMAC_SECRET     - signiert die Zeit-Token des Bot-Schutzes
 
 # adapter-node bringt keinen eigenen Healthcheck mit; die Startseite tut es.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \

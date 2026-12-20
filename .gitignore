@@ -17,3 +17,6 @@ directus-emails/
 __pycache__/
 *.pyc
 .venv/
+
+# Aus dem Directus-Schema generierte Payload-Konfiguration (Startpunkt für koweg-next)
+payload-collections/

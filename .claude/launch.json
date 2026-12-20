@@ -4,14 +4,30 @@
 		{
 			"name": "sveltekit-dev",
 			"runtimeExecutable": "pnpm",
-			"runtimeArgs": ["run", "dev"],
+			"runtimeArgs": [
+				"run",
+				"dev"
+			],
 			"port": 3000
 		},
 		{
 			"name": "sveltekit-preview",
 			"runtimeExecutable": "pnpm",
-			"runtimeArgs": ["run", "preview"],
+			"runtimeArgs": [
+				"run",
+				"preview"
+			],
 			"port": 4173
+		},
+		{
+			"name": "koweg-next",
+			"runtimeExecutable": "pnpm",
+			"runtimeArgs": [
+				"--dir",
+				"../koweg-next",
+				"dev"
+			],
+			"port": 3000
 		}
 	]
 }
